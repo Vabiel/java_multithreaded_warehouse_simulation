@@ -57,4 +57,16 @@ public class Skladiste {
         notifyAll();
         return element;
     }
+
+    public synchronized String getSadrzaj() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Skladiste ").append(id).append(" [stanje: ").append(stanje).append("/").append(kapacitet).append("]: ");
+        int index = izlaz;
+        for (int i = 0; i < stanje; i++) {
+            sb.append(niz[index]);
+            if (i < stanje - 1) sb.append(", ");
+            index = (index + 1) % kapacitet;
+        }
+        return sb.toString();
+    }
 }
